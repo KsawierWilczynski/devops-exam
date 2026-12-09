@@ -1,4 +1,5 @@
 # KIND cluster config. 
+kind: Cluster
 apiVersion: kind.x-k8s.io/v1alpha4
 nodes:
   - role: control-plane
@@ -7,7 +8,7 @@ nodes:
     labels:
       mongo-data: "true"
     extraMounts:
-      - hostPath: /workspaces/devops-exam/multi-component-app/data
+      - hostPath: /workspaces/devops-exam/data
         containerPath: /mnt/mongo-data
   # A second worker for other workloads (e.g. the Express Web App).
   - role: worker
