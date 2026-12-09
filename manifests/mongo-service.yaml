@@ -9,4 +9,4 @@ spec:
     protocol: TCP
     targetPort: 27017
   selector:
-    app: my-mongoDB
+    app: mongo-pod

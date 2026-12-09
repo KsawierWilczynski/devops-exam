@@ -1,17 +1,17 @@
 apiVersion: apps/v1
 kind: StatefulSet
 metadata:
-  name: my-mongoDB
+  name: mongo
 spec:
   serviceName: mongo-svc
   replicas: 1
   selector:
     matchLabels:
-      app: my-mongoDB
+      app: mongo-pod
   template:
     metadata:
       labels:
-        app: my-mongoDB
+        app: mongo-pod
     spec:
       # Run on the worker that holds the data.
       affinity:
@@ -35,7 +35,7 @@ spec:
           name: mongo-volume
       containers:
       - image: mongo:7.0.35
-        name: my-mongoDB
+        name: mongo-pod
         # Run as the owner of the data folder on your codespace (see below).
         securityContext:
           runAsUser: 1000
