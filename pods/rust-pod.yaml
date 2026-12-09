@@ -12,7 +12,7 @@ spec:
     - name: MONGODB_URI
       value: "mongodb://admin:secret@my-mongoDB:27017/"
     - name: REDIS_URI
-      value: "redis://my-redis"
+      value: "redis://redis-svc:6379"
     - name: ENABLE_WRITING_HANDLERS
       value: "false"
     - name: RUST_LOG
