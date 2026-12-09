@@ -1,17 +1,17 @@
 apiVersion: apps/v1
 kind: StatefulSet
 metadata:
-  name: mongo
+  name: my-mongoDB
 spec:
   serviceName: mongo-svc
   replicas: 1
   selector:
     matchLabels:
-      app: mongo-pod
+      app: my-mongoDB
   template:
     metadata:
       labels:
-        app: mongo-pod
+        app: my-mongoDB
     spec:
       # Run on the worker that holds the data.
       affinity:
